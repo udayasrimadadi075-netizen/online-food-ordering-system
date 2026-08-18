@@ -1,11 +1,53 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Order Placed - Foodie</title>
+    <meta charset="UTF-8">
+    <title>Your Cart - Food Express</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 15px; width: 100%; font-size: 16px; cursor: pointer; border-radius: 4px; }
+        .nav-link { display: inline-block; margin-bottom: 15px; color: #007bff; text-decoration: none; }
+    </style>
 </head>
 <body>
-    <h2>Thank You for Your Order!</h2>
-    <p>Your food is on its way.</p>
-    <a href="/">Back to Home</a>
+    <div class="container">
+        <a href="/menu" class="nav-link">← Back to Menu</a>
+        <h1>Your Cart</h1>
+        <ul id="cart-list"></ul>
+        <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+        <button onclick="checkout()">Checkout & Pay</button>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let total = 0;
+
+        const list = document.getElementById('cart-list');
+        cart.forEach((item) => {
+            total += item.price;
+            const li = document.createElement('li');
+            li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+            list.appendChild(li);
+        });
+        document.getElementById('cart-total').textContent = total.toFixed(2);
+
+        async function checkout() {
+            if (cart.length === 0) return alert("Your cart is empty!");
+
+            const response = await fetch('/api/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cart, total })
+            });
+
+            const result = await response.json();
+            if (result.success) {
+                alert(`Success! Order #${result.order_id} placed.`);
+                localStorage.removeItem('cart');
+                window.location.href = '/';
+            }
+        }
+    </script>
 </body>
 </html>
