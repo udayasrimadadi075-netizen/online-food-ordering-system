@@ -13,7 +13,15 @@ ORDERS = []
 
 @app.route('/')
 def home():
-    return render_template('index.html', menu=MENU)
+    return render_template('index.html')
+
+@app.route('/menu')
+def menu_page():
+    return render_template('menu.html', menu=MENU)
+
+@app.route('/cart')
+def cart_page():
+    return render_template('cart.html')
 
 @app.route('/api/order', methods=['POST'])
 def place_order():
@@ -37,3 +45,4 @@ def place_order():
 
 if __name__ == '__main__':
     app.run(debug=True)
+
