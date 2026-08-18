@@ -2,28 +2,72 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu - Food Express</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
-        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
-        .menu-item { display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding: 10px 0; }
-        button { background: #28a745; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; }
-        .nav-link { display: inline-block; margin-top: 20px; color: #007bff; text-decoration: none; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8f9fa; padding: 30px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .header h1 { color: #2c3e50; }
+        .cart-link {
+            background: #ff5722;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255,87,34,0.3);
+        }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease;
+        }
+        .card:hover { transform: translateY(-4px); }
+        .card-title { font-size: 1.2rem; color: #333; margin-bottom: 6px; }
+        .card-category { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+        .card-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+        .price { font-size: 1.25rem; font-weight: bold; color: #2e7d32; }
+        .btn-add {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: #1b5e20; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Our Menu</h1>
-        {% for item in menu %}
-            <div class="menu-item">
-                <div>
-                    <strong>{{ item.name }}</strong> ({{ item.category }})<br>
-                    ${{ "%.2f"|format(item.price) }}
+        <div class="header">
+            <h1>Explore Menu</h1>
+            <a href="/cart" class="cart-link">🛒 View Cart</a>
+        </div>
+        <div class="menu-grid">
+            {% for item in menu %}
+                <div class="card">
+                    <div>
+                        <div class="card-title">{{ item.name }}</div>
+                        <div class="card-category">{{ item.category }}</div>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="price">${{ "%.2f"|format(item.price) }}</span>
+                        <button class="btn-add" onclick="addToCart('{{ item.name }}', {{ item.price }})">Add</button>
+                    </div>
                 </div>
-                <button onclick="addToCart('{{ item.name }}', {{ item.price }})">Add to Cart</button>
-            </div>
-        {% endfor %}
-        <a href="/cart" class="nav-link">Go to Cart →</a>
+            {% endfor %}
+        </div>
     </div>
 
     <script>
@@ -31,8 +75,9 @@
             let cart = JSON.parse(localStorage.getItem('cart')) || [];
             cart.push({ name, price });
             localStorage.setItem('cart', JSON.stringify(cart));
-            alert(name + " added to cart!");
+            alert(name + " added to your cart!");
         }
     </script>
 </body>
 </html>
+
