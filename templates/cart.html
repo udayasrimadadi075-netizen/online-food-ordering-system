@@ -2,21 +2,63 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Cart - Food Express</title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f9; }
-        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
-        button { background: #007bff; color: white; border: none; padding: 10px 15px; width: 100%; font-size: 16px; cursor: pointer; border-radius: 4px; }
-        .nav-link { display: inline-block; margin-bottom: 15px; color: #007bff; text-decoration: none; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f8f9fa; padding: 30px 20px; }
+        .cart-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .back-link { display: inline-block; color: #ff5722; text-decoration: none; margin-bottom: 20px; font-weight: 600; }
+        h1 { margin-bottom: 20px; color: #2c3e50; }
+        #cart-list { list-style: none; margin-bottom: 20px; }
+        #cart-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #444;
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        .btn-checkout {
+            width: 100%;
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255,87,34,0.3);
+            transition: background 0.2s;
+        }
+        .btn-checkout:hover { background: #e64a19; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a href="/menu" class="nav-link">← Back to Menu</a>
-        <h1>Your Cart</h1>
+    <div class="cart-card">
+        <a href="/menu" class="back-link">← Continue Shopping</a>
+        <h1>Your Order Summary</h1>
         <ul id="cart-list"></ul>
-        <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
-        <button onclick="checkout()">Checkout & Pay</button>
+        <div class="total-row">
+            <span>Total Amount:</span>
+            <span>$<span id="cart-total">0.00</span></span>
+        </div>
+        <button class="btn-checkout" onclick="checkout()">Proceed to Payment</button>
     </div>
 
     <script>
@@ -27,7 +69,7 @@
         cart.forEach((item) => {
             total += item.price;
             const li = document.createElement('li');
-            li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+            li.innerHTML = `<span>${item.name}</span> <strong>$${item.price.toFixed(2)}</strong>`;
             list.appendChild(li);
         });
         document.getElementById('cart-total').textContent = total.toFixed(2);
@@ -43,7 +85,7 @@
 
             const result = await response.json();
             if (result.success) {
-                alert(`Success! Order #${result.order_id} placed.`);
+                alert(`Order #${result.order_id} placed successfully!`);
                 localStorage.removeItem('cart');
                 window.location.href = '/';
             }
