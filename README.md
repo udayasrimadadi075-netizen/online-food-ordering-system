@@ -1,14 +1,19 @@
 # Online Food Ordering System
 
-A web-based food ordering platform that allows users to browse food menus, select items, and place orders online.
+## Project Description
+
+This project is a web-based Online Food Ordering System that allows users to browse food menus, view food items and prices, select items, and place orders online.
+
+The system is designed to provide a convenient and user-friendly food ordering experience for customers.
 
 ## Features
 
-- Browse food menus
-- View food items and prices
-- Select and order food
+- Browse available food items
+- View food menus and prices
+- Select food items
+- Add items to the cart
+- Place food orders
 - User-friendly interface
-- Online ordering system
 
 ## Technologies Used
 
@@ -16,10 +21,14 @@ A web-based food ordering platform that allows users to browse food menus, selec
 - CSS
 - JavaScript
 
-## Project Description
+## Project Purpose
 
-This project was developed to provide a convenient online food ordering experience for customers and help streamline the restaurant ordering process.
+The purpose of this project is to simplify the food ordering process and provide customers with an easy way to browse and order food online.
 
 ## Author
 
-Your Name
+**Udayasri Madadi**
+
+## Date
+
+May 2025
